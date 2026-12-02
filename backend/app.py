@@ -99,7 +99,6 @@ latest_email_scan_result = {
 # =========================================
 
 @app.route("/", methods=["GET"])
-@app.route("/api/index", methods=["GET"])
 def home():
     index_path = os.path.join(FRONTEND_FOLDER, "index.html")
     if not os.path.isfile(index_path):
@@ -108,6 +107,21 @@ def home():
             "frontend_folder": FRONTEND_FOLDER,
         }), 500
     return send_from_directory(FRONTEND_FOLDER, "index.html")
+
+
+@app.route("/style.css", methods=["GET"])
+def serve_css():
+    return send_from_directory(FRONTEND_FOLDER, "style.css", mimetype="text/css")
+
+
+@app.route("/app.js", methods=["GET"])
+def serve_js():
+    return send_from_directory(FRONTEND_FOLDER, "app.js", mimetype="application/javascript")
+
+
+@app.route("/favicon.ico", methods=["GET"])
+def favicon():
+    return ("", 204)
 
 
 # =========================================
