@@ -1,0 +1,12 @@
+.venv/
+apkshield_env/
+__pycache__/
+*.pyc
+.env
+ml/dataset/
+ml/saved_model/confusion_matrix.png
+output/
+samples/
+backend/uploads/
+backend/quarantine/
+backend/test_*.py

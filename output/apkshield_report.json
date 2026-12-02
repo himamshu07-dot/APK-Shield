@@ -1,0 +1,741 @@
+{
+    "apk_name": "clean_demo.apk",
+    "package_name": "org.fdroid.fdroid",
+    "permissions": [],
+    "accessibility_service_detected": false,
+    "api_detections": [
+        {
+            "category": "Command Execution",
+            "class": "Landroid/animation/AnimatorSet;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroid/animation/ObjectAnimator;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroid/animation/ValueAnimator;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroid/graphics/drawable/Animatable;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroid/graphics/drawable/AnimatedVectorDrawable;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroid/media/MediaPlayer;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroid/view/RenderNode;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroid/view/ViewPropertyAnimator;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/appcompat/view/ViewPropertyAnimatorCompatSet;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/compose/foundation/text/contextmenu/internal/AndroidTextContextMenuToolbarProvider;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/compose/material3/ShapesKt;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/compose/runtime/DerivedStateObserver;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/compose/runtime/GapComposer$derivedStateObserver$1;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/compose/runtime/RecomposeScopeImpl;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/compose/runtime/snapshots/SnapshotStateObserver$ObservedScopeMap$derivedStateObserver$1;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/compose/runtime/snapshots/SnapshotStateObserver;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/core/view/ViewPropertyAnimatorCompat;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/core/widget/AutoScrollHelper$ClampedScroller;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/dynamicanimation/animation/DynamicAnimation;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/dynamicanimation/animation/SpringAnimation;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/room/MultiInstanceInvalidationClient;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Landroidx/vectordrawable/graphics/drawable/AnimatedVectorDrawableCompat;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/classic/LoggerContext;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/classic/android/LogcatAppender;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/classic/encoder/PatternLayoutEncoder;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/classic/net/ReceiverBase;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/classic/pattern/CallerDataConverter;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/classic/pattern/DateConverter;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/classic/pattern/MDCConverter;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/classic/pattern/NamedConverter;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/classic/pattern/PropertyConverter;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/classic/pattern/ThrowableProxyConverter;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/classic/sift/MDCBasedDiscriminator;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/classic/turbo/TurboFilter;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/Appender;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/AppenderBase;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/ContextBase;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/Layout;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/LayoutBase;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/OutputStreamAppender;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/UnsynchronizedAppenderBase;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/encoder/Encoder;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/encoder/EncoderBase;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/encoder/LayoutWrappingEncoder;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/filter/Filter;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/pattern/DynamicConverter;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/pattern/PatternLayoutBase;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/pattern/ReplacingCompositeConverter;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/sift/AbstractDiscriminator;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/sift/Discriminator;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/sift/SiftingAppenderBase;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/spi/LifeCycle;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lch/qos/logback/core/status/OnPrintStreamStatusListenerBase;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lcoil3/request/LifecycleRequestDelegate;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lcoil3/request/RequestDelegate;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lcoil3/transition/CrossfadeDrawable;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lcom/google/android/material/progressindicator/DeterminateDrawable;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lcom/google/android/material/progressindicator/DrawableWithAnimatedVisibilityChange;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lcom/google/android/material/progressindicator/IndeterminateDrawable;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lcom/google/zxing/client/android/AmbientLightManager;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lcom/google/zxing/client/android/InactivityTimer;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lcom/journeyapps/barcodescanner/DecoderThread;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lcom/journeyapps/barcodescanner/camera/AutoFocusManager;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lfi/iki/elonen/NanoHTTPD$AsyncRunner;",
+            "method": "exec"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lfi/iki/elonen/NanoHTTPD$DefaultAsyncRunner;",
+            "method": "exec"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lfi/iki/elonen/NanoHTTPD;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lio/ktor/client/engine/okhttp/OkHttpWebsocketSession;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljava/lang/ProcessBuilder;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljava/lang/Runtime;",
+            "method": "exec"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljava/lang/Thread;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljava/util/regex/MatchResult;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljava/util/regex/Matcher;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljavax/jmdns/impl/JmDNSImpl;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljavax/jmdns/impl/tasks/RecordReaper;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljavax/jmdns/impl/tasks/Responder;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljavax/jmdns/impl/tasks/resolver/DNSResolverTask;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljavax/jmdns/impl/tasks/state/Announcer;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljavax/jmdns/impl/tasks/state/Canceler;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljavax/jmdns/impl/tasks/state/Prober;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljavax/jmdns/impl/tasks/state/Renewer;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lkotlinx/coroutines/AbstractCoroutine;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lkotlinx/coroutines/Job;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lkotlinx/coroutines/JobSupport;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lkotlinx/coroutines/NonCancellable;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lokhttp3/internal/connection/RealConnection;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lokhttp3/internal/http2/Http2Connection;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lorg/fdroid/fdroid/nearby/BluetoothManager;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lorg/fdroid/fdroid/nearby/BonjourManager;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lorg/fdroid/fdroid/nearby/LocalHTTPDManager;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Lorg/fdroid/fdroid/nearby/WifiStateChangeService;",
+            "method": "start"
+        },
+        {
+            "category": "Device Information",
+            "class": "Landroid/telephony/TelephonyManager;",
+            "method": "getDeviceId"
+        },
+        {
+            "category": "Device Information",
+            "class": "Landroid/view/KeyEvent;",
+            "method": "getDeviceId"
+        },
+        {
+            "category": "Device Information",
+            "class": "Landroid/view/MotionEvent;",
+            "method": "getDeviceId"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Landroid/bluetooth/BluetoothSocket;",
+            "method": "getInputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Landroid/bluetooth/BluetoothSocket;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lch/qos/logback/core/OutputStreamAppender;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Ljava/lang/Process;",
+            "method": "getInputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Ljava/net/HttpURLConnection;",
+            "method": "getResponseCode"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Ljava/net/Socket;",
+            "method": "getInputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Ljava/net/Socket;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Ljava/net/URL;",
+            "method": "openConnection"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Ljava/net/URLConnection;",
+            "method": "getInputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Ljava/net/URLConnection;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Ljava/util/jar/JarFile;",
+            "method": "getInputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lkellinwood/zipio/ZioEntry;",
+            "method": "getInputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lkellinwood/zipio/ZioEntry;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/bouncycastle/jcajce/PKCS12StoreParameter;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/bouncycastle/jce/provider/JDKPKCS12StoreParameter;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/bouncycastle/operator/ContentSigner;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/bouncycastle/operator/DigestCalculator;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/bouncycastle/operator/jcajce/JcaContentSignerBuilder$1;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/bouncycastle/operator/jcajce/JcaContentSignerBuilder$2;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/bouncycastle/operator/jcajce/JcaContentSignerBuilder$3;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/bouncycastle/operator/jcajce/JcaDigestCalculatorProviderBuilder$1$1;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/fdroid/download/Downloader;",
+            "method": "getInputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/fdroid/download/HttpDownloader;",
+            "method": "getInputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/fdroid/download/HttpDownloaderV2;",
+            "method": "getInputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/fdroid/download/HttpManagerKt;",
+            "method": "getInputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/fdroid/download/LocalFileDownloader;",
+            "method": "getInputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/fdroid/fdroid/nearby/BluetoothClient;",
+            "method": "openConnection"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/fdroid/fdroid/nearby/BluetoothConnection;",
+            "method": "getInputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/fdroid/fdroid/nearby/BluetoothConnection;",
+            "method": "getOutputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/fdroid/fdroid/net/TreeUriDownloader;",
+            "method": "getInputStream"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Lorg/fdroid/repo/SavingInputStream;",
+            "method": "getInputStream"
+        }
+    ],
+    "api_references": [
+        {
+            "category": "Command Execution",
+            "class": "Ljava/lang/ProcessBuilder;",
+            "method": "start"
+        },
+        {
+            "category": "Command Execution",
+            "class": "Ljava/lang/Runtime;",
+            "method": "exec"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Ljava/net/HttpURLConnection;",
+            "method": "getResponseCode"
+        },
+        {
+            "category": "Network Communication",
+            "class": "Ljava/net/URL;",
+            "method": "openConnection"
+        }
+    ],
+    "iocs": {
+        "urls": [
+            "http://127.0.0.1:64335",
+            "http://example.net",
+            "http://example.org",
+            "http://localhost",
+            "http://logback.qos.ch/codes.html",
+            "http://logback.qos.ch/codes.html#1andOnly1",
+            "http://logback.qos.ch/codes.html#appender_order",
+            "http://logback.qos.ch/codes.html#layoutInsteadOfEncoder",
+            "http://logback.qos.ch/codes.html#missingRightParenthesis",
+            "http://logback.qos.ch/codes.html#sat_missing_integer_token",
+            "http://logback.qos.ch/codes.html#tbr_fnp_not_set",
+            "http://logback.qos.ch/manual/",
+            "http://ns.adobe.com/xap/1.0/",
+            "http://schemas.android.com/apk/res/android",
+            "http://wifi-not-enabled",
+            "http://www.slf4j.org/codes.html#null_MDCA",
+            "http://xml.org/sax/features/namespaces",
+            "http://xml.org/sax/features/validation",
+            "https://4everland.io/ipfs/",
+            "https://\\S+[^\\s).])([\\s\\n).]|$)",
+            "https://`",
+            "https://apt.izzysoft.de/fdroid/repo",
+            "https://archive.newpipe.net/fdroid/repo",
+            "https://briarproject.org/fdroid/repo",
+            "https://developer.android.com/training/articles/direct-boot",
+            "https://example.com/fdroid/repo",
+            "https://example.org",
+            "https://example.org/repo",
+            "https://f-droid.org",
+            "https://f-droid.org/2026/03/28/how-to-include-repos-in-rom.html",
+            "https://f-droid.org/F-Droid.apk",
+            "https://f-droid.org/donate",
+            "https://f-droid.org/donate/",
+            "https://f-droid.org/en/docs/Translation_and_Localization/",
+            "https://fdroid.link/#",
+            "https://foobar.onion",
+            "https://forum.f-droid.org",
+            "https://github.com/TeamNewPipe/NewPipe",
+            "https://github.com/TeamNewPipe/NewPipe/issues",
+            "https://github.com/TeamNewPipe/NewPipe/issues/12248",
+            "https://github.com/TeamNewPipe/NewPipe/releases",
+            "https://gitlab.com/fdroid/fdroidclient",
+            "https://goo.gle/compose-feedback",
+            "https://guardianproject.info/fdroid/repo",
+            "https://hosted.weblate.org/projects/newpipe/",
+            "https://ipfs.io/ipfs/",
+            "https://issuetracker.google.com/issues/new?component=413107&template=1096568",
+            "https://kotl.in/issue",
+            "https://ktor.io/docs/faq.html#no-transformation-found-exception",
+            "https://liberapay.com",
+            "https://liberapay.com/",
+            "https://liberapay.com/F-Droid-Data/donate",
+            "https://liberapay.com/TeamNewPipe/donate",
+            "https://microg.org/fdroid/repo",
+            "https://mirror.example.com/fdroid/repo",
+            "https://mirror.example.com/foo/bar/fdroid/repo",
+            "https://mirror.example.net/repo",
+            "https://mirror.example.org",
+            "https://mirror.example.org/with/a/very/long/url/that/wraps/repo",
+            "https://my.imaginary.gateway/ifps/",
+            "https://newpipe.net",
+            "https://newpipe.net/donate",
+            "https://opencollective.com",
+            "https://opencollective.com/",
+            "https://opencollective.com/TeamNewPipe/donate",
+            "https://opencollective.com/f-droid/donate",
+            "https://spdx.org/licenses/",
+            "https://www.slf4j.org/codes.html#ignoredBindings",
+            "https://www.slf4j.org/codes.html#multiple_bindings",
+            "https://www.slf4j.org/codes.html#noProviders",
+            "https://www.slf4j.org/codes.html#replay",
+            "https://www.slf4j.org/codes.html#substituteLogger",
+            "https://www.slf4j.org/codes.html#unsuccessfulInit",
+            "https://www.slf4j.org/codes.html#version_mismatch",
+            "https://youtrack.jetbrains.com/issue/KT-55980",
+            "https://youtrack.jetbrains.com/issue/KTOR-8367/"
+        ],
+        "upi_ids": [],
+        "account_candidates": []
+    },
+    "summary": {
+        "total_permissions": 0,
+        "total_api_detections": 124,
+        "total_api_references": 4,
+        "accessibility_service_detected": false,
+        "total_urls": 76,
+        "total_upi_ids": 0,
+        "total_account_candidates": 0
+    }
+}

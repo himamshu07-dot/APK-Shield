@@ -1,0 +1,15 @@
+APKShield Model Evaluation
+
+Accuracy: 0.9532
+
+              precision    recall  f1-score   support
+
+      Adware       0.85      0.95      0.90       251
+     Banking       0.97      0.92      0.95       409
+         SMS       0.98      0.99      0.98       781
+    Riskware       0.98      0.92      0.95       507
+      Benign       0.92      0.96      0.94       358
+
+    accuracy                           0.95      2306
+   macro avg       0.94      0.95      0.94      2306
+weighted avg       0.95      0.95      0.95      2306
