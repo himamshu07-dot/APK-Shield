@@ -17,6 +17,8 @@ PROJECT_FOLDER = os.path.dirname(
     os.path.dirname(os.path.abspath(__file__))
 )
 FRONTEND_FOLDER = os.path.join(PROJECT_FOLDER, "frontend")
+if not os.path.isdir(FRONTEND_FOLDER):
+    FRONTEND_FOLDER = os.path.join(PROJECT_FOLDER, "public")
 
 sys.path.insert(0, PROJECT_FOLDER)
 

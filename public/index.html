@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080F24">
+  <title>APK Shield — Mobile &amp; Email Threat Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to workspace content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary workspace navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <b>APK Shield</b>
+          <small>Threat Defense Suite</small>
+        </div>
+      </div>
+
+      <div class="side-label" id="workspaceNavLabel">Security Modules</div>
+      <nav class="side-nav" aria-labelledby="workspaceNavLabel">
+        <button class="nav-item active" data-target="overview" type="button" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          </span>
+          <span class="nav-text">Overview</span>
+          <span class="nav-index">00</span>
+        </button>
+        <button class="nav-item" data-target="stage1" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          </span>
+          <span class="nav-text">Pre-install gate</span>
+          <span class="nav-index">01</span>
+        </button>
+        <button class="nav-item" data-target="stage2" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <span class="nav-text">Permission monitor</span>
+          <span class="nav-index">02</span>
+        </button>
+        <button class="nav-item" data-target="stage3" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
+          <span class="nav-text">OTP simulator</span>
+          <span class="nav-index">03</span>
+        </button>
+        <button class="nav-item" data-target="emailThreat" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </span>
+          <span class="nav-text">Email triage</span>
+          <span class="nav-index">04</span>
+        </button>
+        <button class="nav-item" data-target="stage6" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+          </span>
+          <span class="nav-text">Risk &amp; mule report</span>
+          <span class="nav-index">05</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-status-card">
+          <div class="sidebar-status-row">
+            <span id="sidebarStatusDot" class="status-dot" aria-hidden="true"></span>
+            <span id="sidebarStatusText">Static engine active</span>
+          </div>
+          <small>Zero-execution sandbox · Port 5000</small>
+        </div>
+      </div>
+    </aside>
+
+    <main id="mainContent" class="main" tabindex="-1">
+      <header class="topbar">
+        <div class="topbar-titles">
+          <span id="activeSectionEyebrow" class="eyebrow">Workspace / 00</span>
+          <h1 id="activeSectionTitle">Threat verification console</h1>
+        </div>
+        <div class="top-right">
+          <button id="quickReportBtn" class="ghost-button small-btn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+            <span>Open dossier</span>
+          </button>
+          <span id="apiLivePill" class="live-pill" role="status" aria-live="polite">
+            <i aria-hidden="true"></i>
+            <span id="apiLiveText">Checking API…</span>
+          </span>
+          <div class="avatar" title="APK Shield Analyst" aria-label="Analyst profile">AS</div>
+        </div>
+      </header>
+
+      <!-- 00: OVERVIEW -->
+      <section id="overview" class="page-section" aria-labelledby="overviewHeading">
+        <div class="welcome">
+          <div class="welcome-copy">
+            <div class="hero-badge">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              <span>Static Manifest + 470-Feature ML Classifier</span>
+            </div>
+            <h2 id="overviewHeading" class="hero-display">Verify every APK before it touches a device.</h2>
+            <p class="lead-copy">Inspect Android manifests, classify banking malware families, triage phishing emails, and isolate suspicious capabilities without executing untrusted code.</p>
+
+            <div class="pipeline-strip" role="navigation" aria-label="Verification workflow stages">
+              <button class="pipeline-chip" data-jump="stage1" type="button"><span>01</span> Pre-install gate</button>
+              <span class="pipeline-arrow" aria-hidden="true">→</span>
+              <button class="pipeline-chip" data-jump="stage2" type="button"><span>02</span> Permissions</button>
+              <span class="pipeline-arrow" aria-hidden="true">→</span>
+              <button class="pipeline-chip" data-jump="stage3" type="button"><span>03</span> OTP cadence</button>
+              <span class="pipeline-arrow" aria-hidden="true">→</span>
+              <button class="pipeline-chip" data-jump="emailThreat" type="button"><span>04</span> Email triage</button>
+              <span class="pipeline-arrow" aria-hidden="true">→</span>
+              <button class="pipeline-chip" data-jump="stage6" type="button"><span>05</span> Mule report</button>
+            </div>
+          </div>
+
+          <div class="hero-visual-panel">
+            <div class="radar-emblem" aria-hidden="true">
+              <div class="radar-ring radar-ring-outer"></div>
+              <div class="radar-ring radar-ring-mid"></div>
+              <div class="radar-sweep"></div>
+              <div class="radar-core">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+            </div>
+            <dl class="hero-trust-rail" aria-label="Verification guarantees">
+              <div class="trust-item">
+                <dt>Execution policy</dt>
+                <dd>100% static</dd>
+              </div>
+              <div class="trust-item">
+                <dt>Classifier scope</dt>
+                <dd>5 ML families</dd>
+              </div>
+              <div class="trust-item">
+                <dt>Max package size</dt>
+                <dd>150 MB APK</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="stats-grid" role="region" aria-label="Current APK scan metrics">
+          <div class="stat-card">
+            <div class="stat-top">
+              <small>Scan status</small>
+              <span class="stat-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+            </div>
+            <strong id="scanStatus">Ready</strong>
+            <em id="scanStatusMeta">Awaiting APK upload</em>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top">
+              <small>Composite risk score</small>
+              <span class="stat-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+              </span>
+            </div>
+            <strong id="overviewRisk">--<small>/100</small></strong>
+            <div class="mini-progress-track" aria-hidden="true">
+              <div id="overviewRiskBar" class="mini-progress-fill" style="width: 0%"></div>
+            </div>
+            <em id="overviewRiskMeta">Scan an APK to calculate</em>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top">
+              <small>Permissions sought</small>
+              <span class="stat-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+            </div>
+            <strong id="flaggedCount">0</strong>
+            <em id="flaggedMeta">No APK scanned yet</em>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Package inspection</p>
+            <h3>Upload an Android APK</h3>
+          </div>
+          <span class="mono-meta">POST /api/scan</span>
+        </div>
+
+        <div id="apkDropzone" class="upload-card">
+          <div class="upload-symbol" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" x2="12" y1="3" y2="15"/>
+            </svg>
+          </div>
+          <div class="upload-body">
+            <h3>Select or drop an <code>.apk</code> package to inspect</h3>
+            <p class="muted">Extracts declared permissions, DEX API references, embedded URLs, and banking trojan indicators.</p>
+            <div class="file-picker-row">
+              <input id="apkFile" class="sr-only" type="file" accept=".apk">
+              <label class="file-button" for="apkFile">Choose APK file</label>
+              <span id="fileName" class="file-name">No file selected</span>
+            </div>
+            <div id="scanProgressWrap" class="scan-progress hidden" aria-hidden="true">
+              <div class="scan-progress-bar"></div>
+            </div>
+          </div>
+          <button id="scanButton" class="primary-button" type="button">Run security scan →</button>
+        </div>
+
+        <p id="scanMessage" class="message" role="status" aria-live="polite">Ready to analyze an Android package via /api/scan.</p>
+
+        <div id="overviewPermissionsPanel" class="panel overview-perms hidden">
+          <div class="panel-head">
+            <div>
+              <h3>Permissions declared in manifest</h3>
+              <p id="overviewPkgName" class="muted">Package details</p>
+            </div>
+            <div class="perm-head-actions">
+              <span id="overviewPermCount" class="tag neutral">0 permissions</span>
+              <button id="openPermMonitor" class="ghost-button" type="button">Inspect full list →</button>
+            </div>
+          </div>
+          <div id="overviewPermList" class="perm-pill-grid"></div>
+        </div>
+
+        <div class="notice">
+          <b>Static verification</b>
+          <span>Upload any <code>.apk</code> package above to populate the Pre-install gate, Permission monitor, and Risk dossier with live analysis results.</span>
+        </div>
+      </section>
+
+      <!-- 01: PRE-INSTALL WARNING -->
+      <section id="stage1" class="page-section hidden" aria-labelledby="stage1Heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Stage 01 · Pre-install gate</p>
+            <h2 id="stage1Heading">Pre-install warning</h2>
+            <p class="muted">Surface clear, actionable risk context after scanning an APK package.</p>
+          </div>
+          <span id="stage1Badge" class="tag neutral">Awaiting scan</span>
+        </div>
+
+        <div id="stage1EmptyState" class="panel empty-state-panel">
+          <h3>No APK scanned yet</h3>
+          <p class="muted">Upload and scan an <code>.apk</code> file on Overview first. Once static analysis completes, this gate will show the install decision, threat score, and flagged triggers for that package.</p>
+          <div class="stop-actions">
+            <button class="primary-button" data-jump="overview" type="button">Upload an APK to scan →</button>
+          </div>
+        </div>
+
+        <div id="stage1ResultGrid" class="stage1-grid hidden">
+          <div class="device-preview" aria-label="Android pre-install prompt simulation">
+            <div class="device-notch" aria-hidden="true">
+              <span>Android Guard</span>
+              <span>Static Gate</span>
+            </div>
+            <div class="device-screen">
+              <div id="previewPolicyPill" class="device-alert-pill">Awaiting scan</div>
+              <h3 id="previewApkTitle">--</h3>
+              <p id="previewPkgId" class="mono-meta">--</p>
+              <div class="device-risk-row">
+                <span>Threat score</span>
+                <strong id="previewRiskScore">-- / 100</strong>
+              </div>
+              <div class="device-caps">
+                <small>Detected triggers</small>
+                <div id="previewTriggerPills" class="device-pill-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="stopCard" class="stop-card" role="alert">
+            <div class="stop-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </div>
+            <div class="stop-body">
+              <p class="eyebrow">Security intervention</p>
+              <h2 id="stopCardTitle">Pause before installing this package.</h2>
+              <p id="stopCardDesc">This application requests high-impact capabilities commonly abused to read verification codes, draw screen overlays, or automate device taps. Inspect the full risk report before proceeding.</p>
+              <div class="stop-actions">
+                <button class="primary-button" id="showRisk" type="button">Review risk report →</button>
+                <button class="ghost-button" id="dismissWarning" type="button">Dismiss alert</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice">
+          <b>Scope note</b>
+          <span>This view previews the user-facing intervention pattern prior to installation; it never modifies host OS settings.</span>
+        </div>
+      </section>
+
+      <!-- 02: PERMISSION MONITOR -->
+      <section id="stage2" class="page-section hidden" aria-labelledby="stage2Heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Stage 02 · Capability audit</p>
+            <h2 id="stage2Heading">Permission monitor</h2>
+            <p class="muted">Every Android capability declared in <code>AndroidManifest.xml</code>, grouped by operational risk.</p>
+          </div>
+          <span id="stage2Badge" class="tag neutral">Awaiting scan</span>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Declared capabilities</h3>
+              <p id="permissionSubtitle" class="muted">No APK scanned yet — upload an APK on Overview to load its manifest permissions.</p>
+            </div>
+            <span id="permissionCountTag" class="tag neutral">0 permissions</span>
+          </div>
+
+          <div class="perm-controls">
+            <div class="perm-filter-bar" id="permFilterBar" role="toolbar" aria-label="Filter permissions by risk tier">
+              <button class="perm-filter active" data-filter="all" type="button" aria-pressed="true">All capabilities <span class="filter-count" id="countAll">0</span></button>
+              <button class="perm-filter" data-filter="high" type="button" aria-pressed="false">High risk <span class="filter-count" id="countHigh">0</span></button>
+              <button class="perm-filter" data-filter="sensitive" type="button" aria-pressed="false">Sensitive <span class="filter-count" id="countSensitive">0</span></button>
+              <button class="perm-filter" data-filter="standard" type="button" aria-pressed="false">Standard <span class="filter-count" id="countStandard">0</span></button>
+            </div>
+            <div class="perm-search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="permSearch" class="perm-search" type="search" placeholder="Search permissions…" aria-label="Search declared permissions">
+            </div>
+          </div>
+
+          <div id="permissionList" class="permission-list" role="list"></div>
+        </div>
+
+        <div class="notice">
+          <b>Context matters</b>
+          <span>High-risk permissions such as SMS access and screen overlays warrant close scrutiny when combined, even though legitimate apps may request single capabilities.</span>
+        </div>
+      </section>
+
+      <!-- 03: BANK TRANSFER DEMO -->
+      <section id="stage3" class="page-section hidden" aria-labelledby="stage3Heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Stage 03 · Behavioral timing</p>
+            <h2 id="stage3Heading">OTP transfer simulator</h2>
+            <p class="muted">Measure human vs. automated OTP entry latency in a safe, fictional transfer sandbox.</p>
+          </div>
+          <span class="tag warning">Simulation sandbox</span>
+        </div>
+
+        <div class="sim-layout">
+          <div class="panel transfer-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Fictional transfer verification</h3>
+                <p class="muted">Disconnected sandbox — no banking or SMS channel is touched.</p>
+              </div>
+              <span class="tag neutral">Test mode</span>
+            </div>
+
+            <div class="transfer-summary-banner">
+              <div class="field-group">
+                <span class="field-label">Recipient account</span>
+                <div class="fake-field">Demo beneficiary · •••• 4821</div>
+              </div>
+              <div class="field-group">
+                <span class="field-label">Transfer amount</span>
+                <div class="fake-field">₹ 1,000.00</div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="demoOtp">Six-digit verification code</label>
+              <input id="demoOtp" class="otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off" disabled>
+            </div>
+
+            <div class="timer-row">
+              <span id="timerState">Timer idle</span>
+              <span id="elapsed" class="mono-value">0.000 sec</span>
+            </div>
+
+            <div class="cadence-bar-wrap" aria-label="Automated vs human latency threshold">
+              <div class="cadence-labels">
+                <span>0 ms (Bot injection)</span>
+                <span>500 ms threshold</span>
+                <span>2,000+ ms (Human)</span>
+              </div>
+              <div class="cadence-track">
+                <div class="cadence-threshold" style="left: 25%"></div>
+                <div id="cadenceFill" class="cadence-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="button-row">
+              <button id="startTransfer" class="primary-button" type="button">Start timing window</button>
+              <button id="autoFill" class="danger-outline-button" type="button" disabled>Simulate trojan auto-fill</button>
+            </div>
+
+            <p id="simMessage" class="message" role="status" aria-live="polite">Start the timing window, then type six digits manually or trigger simulated auto-fill.</p>
+          </div>
+
+          <div class="panel explainer">
+            <span class="eyebrow">Telemetry rationale</span>
+            <h3>Why entry cadence matters</h3>
+            <p class="muted">Banking trojans abusing accessibility services or SMS listeners inject OTP codes within milliseconds, whereas human entry naturally takes seconds. APK Shield combines this behavioral signal with static APK risk.</p>
+            <div class="metric">
+              <small>Recorded latency</small>
+              <b id="entryTime">--</b>
+            </div>
+            <div class="metric">
+              <small>Input classification</small>
+              <b id="eventType">Not started</b>
+            </div>
+            <div class="metric">
+              <small>Engine decision</small>
+              <b id="interceptDecision">Awaiting event</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice">
+          <b>Sandbox guarantee</b>
+          <span>Uses fictional values only (`123456`). Never reads SMS messages, captures real OTPs, or initiates external transfers.</span>
+        </div>
+      </section>
+
+      <!-- 04: EMAIL THREAT DETECTION -->
+      <section id="emailThreat" class="page-section hidden" aria-labelledby="emailThreatHeading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Stage 04 · Campaign triage</p>
+            <h2 id="emailThreatHeading">Email threat detection</h2>
+            <p class="muted">Batch-scan <code>.eml</code> messages to rank spoofed senders, phishing URLs, and quarantined APK attachments.</p>
+          </div>
+          <button id="downloadEmailReport" class="ghost-button" type="button">↓ Download JSON report</button>
+        </div>
+
+        <div class="email-stats-grid" role="region" aria-label="Bulk email scan summary">
+          <div class="stat-card">
+            <div class="stat-top"><small>Emails processed</small><span class="stat-index">01</span></div>
+            <strong id="emailTotalCount">0</strong>
+            <em>Current batch</em>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><small>APK attachments</small><span class="stat-index">02</span></div>
+            <strong id="emailApkCount">0</strong>
+            <em id="emailUniqueApkMeta">0 unique SHA-256</em>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><small>Suspicious URLs</small><span class="stat-index">03</span></div>
+            <strong id="emailUrlCount">0</strong>
+            <em>Shorteners &amp; APK links</em>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><small>Duplicate APKs</small><span class="stat-index">04</span></div>
+            <strong id="emailDupCount">0</strong>
+            <em>Matching SHA-256</em>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><small>High-risk emails</small><span class="stat-index">05</span></div>
+            <strong id="emailHighRiskCount">0</strong>
+            <em id="emailQuarantineMeta">Quarantine ready</em>
+          </div>
+        </div>
+
+        <div id="emlDropzone" class="upload-card">
+          <div class="upload-symbol" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </div>
+          <div class="upload-body">
+            <h3>Upload bulk <code>.eml</code> messages</h3>
+            <p class="muted">Select or drop multiple <code>.eml</code> files from an inbox export. Attached APKs are isolated by SHA-256 hash and analyzed statically.</p>
+            <div class="file-picker-row">
+              <input id="emlFiles" class="sr-only" type="file" accept=".eml" multiple>
+              <label class="file-button" for="emlFiles">Choose .eml files</label>
+              <span id="emlFileCount" class="file-name">No files selected</span>
+            </div>
+          </div>
+          <button id="scanEmailsButton" class="primary-button" type="button">Run bulk email scan →</button>
+        </div>
+
+        <p id="emailScanMessage" class="message" role="status" aria-live="polite">Select one or more .eml files to prioritize threats via /api/email/scan.</p>
+
+        <div class="panel email-table-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Prioritized email queue</h3>
+              <p id="emailTableSubtitle" class="muted">Ordered from highest combined threat score to lowest</p>
+            </div>
+            <span id="emailQuarantineTag" class="tag neutral">Quarantine idle</span>
+          </div>
+          <div class="table-scroll">
+            <table class="threat-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Sender</th>
+                  <th scope="col">Subject</th>
+                  <th scope="col">Attachment</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">APK</th>
+                  <th scope="col">Combined</th>
+                  <th scope="col">Quarantine</th>
+                  <th scope="col">Verdict</th>
+                  <th scope="col">Inspect</th>
+                </tr>
+              </thead>
+              <tbody id="emailTableBody">
+                <tr><td colspan="10" class="muted center">No email batch scanned yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="emailDetailPanel" class="panel email-detail-panel hidden">
+          <div class="panel-head">
+            <div>
+              <h3 id="emailDetailSubject">Threat breakdown</h3>
+              <p id="emailDetailMeta" class="muted"></p>
+            </div>
+            <span id="emailDetailVerdict" class="tag neutral">Low risk</span>
+          </div>
+          <div class="detail-grid">
+            <div>
+              <span class="field-label">Composite score breakdown</span>
+              <p id="emailDetailScoreLine" class="muted"></p>
+              <span class="field-label">Email header &amp; content indicators</span>
+              <ul id="emailDetailIndicators" class="detail-list"></ul>
+              <span class="field-label">Extracted URLs (inert text)</span>
+              <ul id="emailDetailUrls" class="detail-list"></ul>
+            </div>
+            <div>
+              <span class="field-label">Quarantined APK attachments</span>
+              <div id="emailDetailApks"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice">
+          <b>Static quarantine</b>
+          <span>Attachments are stored with sanitized filenames and deduplicated by SHA-256. Uploaded APKs are never executed, and extracted URLs are rendered as inert text.</span>
+        </div>
+      </section>
+
+      <!-- 05: RISK & REPORT -->
+      <section id="stage6" class="page-section hidden" aria-labelledby="stage6Heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Stage 05 · Intelligence synthesis</p>
+            <h2 id="stage6Heading">Risk &amp; mule report</h2>
+            <p class="muted">Review composite risk scoring, inspect mule account fund-flow topology, and export a clean PDF dossier.</p>
+          </div>
+          <button id="exportPdf" class="primary-button" type="button">↓ Export PDF dossier</button>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="panel gauge-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Composite risk index</h3>
+                <p class="muted">Normalized 0–100 threat scale</p>
+              </div>
+              <span id="verdictTag" class="tag neutral">Awaiting scan</span>
+            </div>
+            <div class="gauge-wrap">
+              <canvas id="riskChart" aria-label="Composite risk score gauge" role="img"></canvas>
+              <div class="gauge-number">
+                <strong id="riskValue">--</strong><small>/ 100</small>
+                <span id="riskLabel">No APK scanned</span>
+              </div>
+            </div>
+            <div class="gauge-tiers" aria-hidden="true">
+              <span class="tier-low">0–39 Low</span>
+              <span class="tier-med">40–69 Elevated</span>
+              <span class="tier-high">70–100 High</span>
+            </div>
+            <p class="muted center">Updates automatically whenever an APK scan completes.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Mule linkage topology</h3>
+                <p id="networkSubtitle" class="muted">Account flow &amp; pass-through node detection</p>
+              </div>
+              <span id="networkStatusTag" class="tag neutral">Ready</span>
+            </div>
+            <div id="network" role="img" aria-label="Transaction flow graph highlighting suspected mule accounts"></div>
+            <div class="legend">
+              <span class="leg-item"><i class="leg-dot leg-apk" aria-hidden="true"></i> Flagged mule node</span>
+              <span class="leg-item"><i class="leg-dot leg-dev" aria-hidden="true"></i> Standard account node</span>
+              <span class="leg-item"><i class="leg-line" aria-hidden="true"></i> Directed transfer (₹)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel report-summary">
+          <h3>Executive scan summary</h3>
+          <div class="summary-grid">
+            <div>
+              <small>Detection family</small>
+              <b id="familyValue">Awaiting scan</b>
+            </div>
+            <div>
+              <small>Flagged items</small>
+              <b id="reportFlags">0 permissions</b>
+            </div>
+            <div>
+              <small>Analysis source</small>
+              <b id="sourceValue">No APK uploaded</b>
+            </div>
+          </div>
+          <p id="reportReason" class="muted">Upload and scan an APK on Overview to populate the risk score, ML family classification, and declared capability breakdown.</p>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span>APK Shield · Threat Verification Suite</span>
+        <span>Protatva-26 · Static &amp; Behavioral Security</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
