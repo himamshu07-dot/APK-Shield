@@ -97,8 +97,14 @@ latest_email_scan_result = {
 # =========================================
 
 @app.route("/", methods=["GET"])
+@app.route("/api/index", methods=["GET"])
 def home():
-
+    index_path = os.path.join(FRONTEND_FOLDER, "index.html")
+    if not os.path.isfile(index_path):
+        return jsonify({
+            "error": "Frontend index.html not found",
+            "frontend_folder": FRONTEND_FOLDER,
+        }), 500
     return send_from_directory(FRONTEND_FOLDER, "index.html")
 
 
