@@ -53,15 +53,19 @@ report_generator = ReportGenerator()
 email_analyzer = BulkEmailAnalyzer()
 
 IS_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
-UPLOAD_FOLDER = (
-    os.path.join(tempfile.gettempdir(), "apkshield_uploads")
-    if IS_VERCEL
-    else os.path.join(os.path.dirname(os.path.abspath(__file__)), "uploads")
-)
+UPLOAD_FOLDER = os.path.join(tempfile.gettempdir(), "apkshield_uploads")
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 app.config["MAX_CONTENT_LENGTH"] = 150 * 1024 * 1024
+
+
+@app.errorhandler(413)
+def payload_too_large(_err):
+    return jsonify({
+        "message": "Uploaded file exceeds the 150 MB server limit.",
+        "error": "Uploaded file exceeds the 150 MB server limit.",
+    }), 413
 
 # Latest APK analysis
 latest_apk_risk_report = {
@@ -159,17 +163,15 @@ def scan_apk():
             "message": "No file selected"
         }), 400
 
-    if not file.filename.lower().endswith(".apk"):
+    orig_name = os.path.basename(file.filename)
+    if not orig_name.lower().endswith(".apk"):
         return jsonify({
             "message": "Only APK files are allowed"
         }), 400
 
-    filename = secure_filename(file.filename)
-
-    if not filename:
-        return jsonify({
-            "message": "Invalid filename"
-        }), 400
+    filename = secure_filename(orig_name) or "uploaded.apk"
+    if not filename.lower().endswith(".apk"):
+        filename = f"{filename}.apk"
 
     unique_name = f"{uuid.uuid4().hex}_{filename}"
 
@@ -227,18 +229,27 @@ def scan_apk():
 
         }), 200
 
-    except Exception:
+    except ValueError as exc:
+
+        return jsonify({
+            "message": str(exc)
+        }), 400
+
+    except Exception as exc:
 
         app.logger.exception("APK analysis failed")
 
         return jsonify({
-            "message": "APK analysis failed"
+            "message": f"APK analysis failed: {exc}"
         }), 500
 
     finally:
 
-        if os.path.exists(filepath):
-            os.remove(filepath)
+        try:
+            if os.path.exists(filepath):
+                os.remove(filepath)
+        except OSError:
+            pass
 
 
 # =========================================

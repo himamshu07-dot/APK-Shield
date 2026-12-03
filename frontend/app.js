@@ -217,24 +217,54 @@ function updateStage1Gate(sortedPerms) {
   }
 }
 
+let apiBase = window.location.protocol === "file:" ? "http://127.0.0.1:5000" : "";
+
+function apiUrl(path) {
+  return `${apiBase}${path}`;
+}
+
+async function parseJsonResponse(response) {
+  const rawText = await response.text();
+  if (!rawText) return {};
+  try {
+    return JSON.parse(rawText);
+  } catch {
+    const snippet = rawText.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
+    return { message: snippet, error: snippet };
+  }
+}
+
 async function checkApiHealth() {
   const pill = $("apiLivePill");
   const text = $("apiLiveText");
   const dot = $("sidebarStatusDot");
   const sideText = $("sidebarStatusText");
-  try {
-    const res = await fetch("/api/health");
-    if (!res.ok) throw new Error("Unreachable");
-    pill.classList.remove("offline");
-    dot.classList.remove("offline");
-    text.textContent = "API online";
-    sideText.textContent = "Static engine active";
-  } catch {
-    pill.classList.add("offline");
-    dot.classList.add("offline");
-    text.textContent = "Demo offline mode";
-    sideText.textContent = "Frontend preview mode";
+  const candidates =
+    window.location.protocol === "file:"
+      ? ["http://127.0.0.1:5000"]
+      : window.location.port && window.location.port !== "5000"
+        ? ["", "http://127.0.0.1:5000"]
+        : [""];
+
+  for (const base of candidates) {
+    try {
+      const res = await fetch(`${base}/api/health`);
+      if (!res.ok) continue;
+      apiBase = base;
+      pill.classList.remove("offline");
+      dot.classList.remove("offline");
+      text.textContent = "API online";
+      sideText.textContent = "Static engine active";
+      return;
+    } catch {
+      // try next candidate
+    }
   }
+
+  pill.classList.add("offline");
+  dot.classList.add("offline");
+  text.textContent = "Demo offline mode";
+  sideText.textContent = "Frontend preview mode";
 }
 
 function classifyPermission(fullPerm) {
@@ -510,16 +540,24 @@ $("scanButton").addEventListener("click", async () => {
   try {
     const form = new FormData();
     form.append("file", file);
-    const response = await fetch("/api/scan", { method: "POST", body: form });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.message || `Server returned ${response.status}`);
+    const response = await fetch(apiUrl("/api/scan"), { method: "POST", body: form });
+    const data = await parseJsonResponse(response);
+    if (!response.ok) {
+      if (response.status === 413) {
+        throw new Error(data.message || "File exceeds the server upload size limit (HTTP 413)");
+      }
+      throw new Error(data.message || data.error || `Server returned ${response.status}`);
+    }
     applyScanResult(data, file.name);
     $("scanMessage").textContent = `Scan complete · Family: ${scanData.family} · ${scanData.allPermissions.length} declared permissions.`;
     $("scanStatus").textContent = "Completed";
     $("scanStatusMeta").textContent = scanData.apkName;
     showToast(`Scan complete: ${scanData.apkName} scored ${riskScore}/100.`);
   } catch (err) {
-    $("scanMessage").textContent = `Scan failed: ${err.message}. Confirm the Flask server is running on port 5000.`;
+    const hint = err instanceof TypeError
+      ? " Confirm the Flask server is running on port 5000."
+      : "";
+    $("scanMessage").textContent = `Scan failed: ${err.message}.${hint}`;
     $("scanStatus").textContent = "Error";
     showToast(`APK scan failed: ${err.message}`);
   } finally {
@@ -636,7 +674,7 @@ $("startTransfer").addEventListener("click", () => {
 
 async function sendInterceptEvent(kind, elapsedMs) {
   const isAutoFill = kind === "Simulated auto-fill";
-  const response = await fetch("/api/intercept", {
+  const response = await fetch(apiUrl("/api/intercept"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -648,8 +686,8 @@ async function sendInterceptEvent(kind, elapsedMs) {
       elapsed_ms: Math.round(elapsedMs)
     })
   });
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(result.error || `Intercept API returned ${response.status}`);
+  const result = await parseJsonResponse(response);
+  if (!response.ok) throw new Error(result.error || result.message || `Intercept API returned ${response.status}`);
   return result;
 }
 
@@ -860,7 +898,7 @@ async function drawNetwork() {
   let suspiciousIds = new Set(["MULE01"]);
 
   try {
-    const response = await fetch("/api/mule-analysis", {
+    const response = await fetch(apiUrl("/api/mule-analysis"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ transactions: sampleTransactions })
@@ -1169,9 +1207,9 @@ function renderEmailScanResults(data) {
 
 async function loadLatestEmailResults() {
   try {
-    const res = await fetch("/api/email/results");
+    const res = await fetch(apiUrl("/api/email/results"));
     if (!res.ok) return;
-    const data = await res.json();
+    const data = await parseJsonResponse(res);
     if ((data.emails || []).length > 0) {
       renderEmailScanResults(data);
     }
@@ -1208,9 +1246,14 @@ $("scanEmailsButton").addEventListener("click", async () => {
   try {
     const form = new FormData();
     Array.from(files).forEach(file => form.append("files", file));
-    const response = await fetch("/api/email/scan", { method: "POST", body: form });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || `Server returned ${response.status}`);
+    const response = await fetch(apiUrl("/api/email/scan"), { method: "POST", body: form });
+    const data = await parseJsonResponse(response);
+    if (!response.ok) {
+      if (response.status === 413) {
+        throw new Error(data.error || data.message || "Email batch exceeds the server upload size limit (HTTP 413)");
+      }
+      throw new Error(data.error || data.message || `Server returned ${response.status}`);
+    }
     renderEmailScanResults(data);
     $("emailScanMessage").textContent =
       `Processed ${data.summary.emails_processed} emails · ${data.summary.high_risk_emails} high risk · ${data.summary.apk_attachments_detected} APK attachment(s) quarantined.`;
@@ -1225,7 +1268,7 @@ $("scanEmailsButton").addEventListener("click", async () => {
 });
 
 $("downloadEmailReport").addEventListener("click", () => {
-  window.location.href = "/api/email/report";
+  window.location.href = apiUrl("/api/email/report");
 });
 
 /* Initialize workspace */

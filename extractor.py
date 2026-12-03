@@ -2,10 +2,17 @@
 import json
 import os
 import re
+import zipfile
 from collections import Counter
 
 from androguard.core.apk import APK
 from androguard.core.dex import DEX
+
+try:
+    from loguru import logger as _loguru_logger
+    _loguru_logger.disable("androguard")
+except Exception:
+    pass
 
 
 def analyze_apk(apk_path):
@@ -13,18 +20,33 @@ def analyze_apk(apk_path):
     if not os.path.isfile(apk_path):
         raise FileNotFoundError(f"APK not found: {apk_path}")
 
-    apk = APK(apk_path)
-    dex_files = list(apk.get_all_dex())
+    try:
+        apk = APK(apk_path)
+    except (zipfile.BadZipFile, OSError) as exc:
+        raise ValueError(f"Invalid or corrupted APK archive: {exc}") from exc
+    except Exception as exc:
+        raise ValueError(f"Failed to parse APK structure: {exc}") from exc
+
+    try:
+        dex_files = list(apk.get_all_dex() or [])
+    except Exception:
+        dex_files = []
 
     print("APKShield: Analyzing", os.path.basename(apk_path))
 
     # STEP 1: APK METADATA
 
-    package_name = apk.get_package()
+    try:
+        package_name = apk.get_package() or ""
+    except Exception:
+        package_name = ""
 
     # STEP 2: PERMISSION ANALYSIS
 
-    permissions = apk.get_permissions()
+    try:
+        permissions = apk.get_permissions() or []
+    except Exception:
+        permissions = []
     all_permissions = sorted(set(permissions))
 
     monitored_permissions = [
@@ -46,7 +68,10 @@ def analyze_apk(apk_path):
 
     accessibility_service_detected = False
 
-    manifest = apk.get_android_manifest_xml()
+    try:
+        manifest = apk.get_android_manifest_xml()
+    except Exception:
+        manifest = None
 
     android_permission = (
         "{http://schemas.android.com/apk/res/android}permission"
@@ -56,7 +81,7 @@ def analyze_apk(apk_path):
 
         for service in manifest.iter():
 
-            if service.tag.endswith("service"):
+            if isinstance(service.tag, str) and service.tag.endswith("service"):
 
                 service_permission = service.get(android_permission)
 
@@ -83,9 +108,33 @@ def analyze_apk(apk_path):
 
     api_detections = set()
 
-    for dex_data in dex_files:
+    # STEP 4: API REFERENCE ANALYSIS
 
-        dex = DEX(dex_data)
+    suspicious_references = {
+        ("Ljava/lang/Runtime;", "exec"): "Command Execution",
+        ("Ljava/lang/ProcessBuilder;", "start"): "Command Execution",
+        ("Ljava/net/URL;", "openConnection"): "Network Communication",
+        ("Ljava/net/HttpURLConnection;", "getResponseCode"):
+            "Network Communication",
+        ("Landroid/telephony/SmsManager;", "sendTextMessage"): "SMS",
+        ("Landroid/telephony/SmsManager;", "sendMultipartTextMessage"): "SMS",
+        ("Landroid/telephony/TelephonyManager;", "getDeviceId"):
+            "Device Information",
+        ("Landroid/telephony/TelephonyManager;", "getSubscriberId"):
+            "Device Information",
+        ("Ldalvik/system/DexClassLoader;", "<init>"): "Dynamic Code Loading",
+    }
+
+    reference_detections = set()
+    dex_method_counts = Counter()
+
+    for dex_data in dex_files:
+        if not dex_data:
+            continue
+        try:
+            dex = DEX(dex_data)
+        except Exception:
+            continue
 
         for method in dex.get_methods():
 
@@ -99,24 +148,8 @@ def analyze_apk(apk_path):
                     (category, method.get_class_name(), method_name)
                 )
 
-    # STEP 4: API REFERENCE ANALYSIS
-
-    suspicious_references = {
-        ("Ljava/lang/Runtime;", "exec"): "Command Execution",
-        ("Ljava/lang/ProcessBuilder;", "start"): "Command Execution",
-        ("Ljava/net/URL;", "openConnection"): "Network Communication",
-        ("Ljava/net/HttpURLConnection;", "getResponseCode"):
-            "Network Communication"
-    }
-
-    reference_detections = set()
-    dex_method_counts = Counter()
-
-    for dex_data in dex_files:
-
-        dex = DEX(dex_data)
-
-        entries = dex.get_methods_id_item().get_obj()
+        method_ids = dex.get_methods_id_item()
+        entries = method_ids.get_obj() if method_ids is not None else []
 
         for entry in entries:
 

@@ -4,6 +4,6 @@ werkzeug==3.1.9
 androguard==4.1.4
 scikit-learn==1.9.1
 pandas==3.1.2
-numpy==2.5.5
+numpy>=2.4.6,<3.0.0
 joblib==1.6.0
-networkx==3.7
+networkx>=3.6.1,<4.0.0

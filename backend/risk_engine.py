@@ -32,6 +32,7 @@ API_WEIGHTS = {
     "Runtime.exec": 4,
     "ProcessBuilder.start": 4,
     "URL.openConnection": 2,
+    "DexClassLoader.<init>": 8,
 }
 
 API_DETECTION_WEIGHTS = {
@@ -46,6 +47,7 @@ class RiskEngine:
 
     def __init__(self):
         self.findings = []
+        self._seen_api_keys = set()
 
     def add_finding(self, category, description, weight):
         self.findings.append({
@@ -76,11 +78,10 @@ class RiskEngine:
                 )
 
     def analyze_api_detections(self, api_detections):
-        seen_methods = set()
         for detection in api_detections:
             method = detection.get("method", "")
-            if method in API_DETECTION_WEIGHTS and method not in seen_methods:
-                seen_methods.add(method)
+            if method in API_DETECTION_WEIGHTS and method not in self._seen_api_keys:
+                self._seen_api_keys.add(method)
                 category, weight = API_DETECTION_WEIGHTS[method]
                 self.add_finding(category, method, weight)
 
@@ -99,7 +100,7 @@ class RiskEngine:
             )
 
     def analyze_static_report(self, analysis):
-        """Evaluate permissions, accessibility services, DEX APIs, and IOCs for an APK."""
+        """Evaluate permissions, accessibility services, DEX APIs, IOCs, and harm combinations."""
         perms = analysis.get("all_permissions") or analysis.get("permissions", [])
         self.analyze_permissions(perms)
         if analysis.get("accessibility_service_detected") and not any(
@@ -110,31 +111,55 @@ class RiskEngine:
         self.analyze_api_detections(analysis.get("api_detections", []))
         self.analyze_iocs(analysis.get("iocs", {}))
 
+        short_perms = {str(p).split(".")[-1] for p in perms}
+        if analysis.get("accessibility_service_detected"):
+            short_perms.add("BIND_ACCESSIBILITY_SERVICE")
+        has_sms = bool({"READ_SMS", "RECEIVE_SMS", "SEND_SMS"} & short_perms)
+        has_network = "INTERNET" in short_perms or any(
+            f["description"] == "URL.openConnection" for f in self.findings
+        )
+        if "SYSTEM_ALERT_WINDOW" in short_perms and "BIND_ACCESSIBILITY_SERVICE" in short_perms:
+            self.add_finding("Harm Pattern", "Overlay + Accessibility abuse capability", 10)
+        if has_sms and has_network:
+            self.add_finding("Harm Pattern", "SMS interception + Network exfiltration capability", 8)
+        if "REQUEST_INSTALL_PACKAGES" in short_perms and (
+            has_sms or "BIND_ACCESSIBILITY_SERVICE" in short_perms
+        ):
+            self.add_finding("Harm Pattern", "Package installer + high-risk permission", 8)
+
     def analyze_api_references(self, api_references):
         for reference in api_references:
             method = reference.get("method", "")
             class_name = reference.get("class", "")
 
             if "Runtime" in class_name and method == "exec":
-                self.add_finding(
-                    "API Reference",
-                    "Runtime.exec",
-                    API_WEIGHTS["Runtime.exec"]
-                )
+                key = "Runtime.exec"
+                if key not in self._seen_api_keys:
+                    self._seen_api_keys.add(key)
+                    self.add_finding("API Reference", key, API_WEIGHTS[key])
 
             elif "ProcessBuilder" in class_name and method == "start":
-                self.add_finding(
-                    "API Reference",
-                    "ProcessBuilder.start",
-                    API_WEIGHTS["ProcessBuilder.start"]
-                )
+                key = "ProcessBuilder.start"
+                if key not in self._seen_api_keys:
+                    self._seen_api_keys.add(key)
+                    self.add_finding("API Reference", key, API_WEIGHTS[key])
 
             elif "URL" in class_name and method == "openConnection":
-                self.add_finding(
-                    "API Reference",
-                    "URL.openConnection",
-                    API_WEIGHTS["URL.openConnection"]
-                )
+                key = "URL.openConnection"
+                if key not in self._seen_api_keys:
+                    self._seen_api_keys.add(key)
+                    self.add_finding("API Reference", key, API_WEIGHTS[key])
+
+            elif "DexClassLoader" in class_name and method == "<init>":
+                key = "DexClassLoader.<init>"
+                if key not in self._seen_api_keys:
+                    self._seen_api_keys.add(key)
+                    self.add_finding("API Reference", key, API_WEIGHTS[key])
+
+            elif method in API_DETECTION_WEIGHTS and method not in self._seen_api_keys:
+                self._seen_api_keys.add(method)
+                category, weight = API_DETECTION_WEIGHTS[method]
+                self.add_finding(category, method, weight)
     def analyze_behavior(self, behavior_events):
         behavior_weights = {
             "SMS_ACCESS": 20,
